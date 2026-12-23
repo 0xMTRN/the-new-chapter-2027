@@ -1,0 +1,110 @@
+/* 1. Les couleurs et les polices du projet */
+:root {
+  --black: #080812; --violet: #7137C8; --blue: #2563EB; --gold: #E8C77B; --white: #F5F5FA;
+  --title: 'Cormorant Garamond', Georgia, serif;
+  --text: 'Manrope', system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+/* 2. Le fond cosmique */
+body {
+  min-height: 100vh; overflow-x: hidden; color: var(--white); font: 1rem/1.6 var(--text);
+  background:
+    radial-gradient(ellipse at 10% 10%, #7137C850, transparent 50%),
+    radial-gradient(ellipse at 90% 60%, #2563EB30, transparent 50%),
+    var(--black);
+  background-attachment: fixed;
+}
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* 3. La mise en page */
+.screen {
+  position: relative; overflow: hidden; min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2rem; text-align: center; padding: 6rem 1.5rem 7rem;
+}
+
+/* L'horizon : une aube qui se lève au bas de l'accueil */
+#intro::after {
+  content: ""; position: absolute; pointer-events: none;
+  left: -30%; right: -30%; bottom: -34vh; height: 44vh; border-radius: 50%;
+  background: var(--black); border-top: 1px solid #E8C77Baa;
+  box-shadow: 0 -12px 50px #E8C77B30, 0 -40px 120px #7137C870;
+}
+#intro > * { position: relative; z-index: 1; }
+
+/* 4. La typographie */
+h1, h2 { font-family: var(--title); font-weight: 500; line-height: 1.08; max-width: 16ch; text-wrap: balance; }
+h1 {
+  font-size: clamp(2.6rem, 7vw, 5.5rem); padding-bottom: .1em;
+  background: linear-gradient(180deg, #fff 35%, var(--gold));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+h2 { font-size: clamp(2rem, 5vw, 3.5rem); outline: none; }
+.brand { color: var(--gold); font-weight: 600; letter-spacing: .3em; font-size: .75rem; }
+.slogan { font: 500 1.3rem var(--title); letter-spacing: .04em; opacity: .75; }
+
+/* 5. Les boutons */
+.cta {
+  font: 600 1rem var(--text); letter-spacing: .02em; color: var(--white); cursor: pointer;
+  padding: 1.1rem 2.4rem; border: 1px solid #E8C77Bcc; border-radius: 3rem;
+  background: linear-gradient(110deg, #7137C8cc, #2563EBcc);
+  box-shadow: inset 0 1px 0 #ffffff40, 0 0 2.5rem #7137C866;
+  transition: transform .25s, box-shadow .25s;
+}
+.cta:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 #ffffff60, 0 0 3.5rem #E8C77B70; }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
+/* 6. Le choix de la langue */
+.langs {
+  position: fixed; z-index: 2; display: flex; gap: .25rem;
+  top: calc(1rem + env(safe-area-inset-top, 0px)); right: 1rem;
+  padding: .25rem; border-radius: 2rem; background: #080812b3;
+  border: 1px solid #F5F5FA26; backdrop-filter: blur(10px);
+}
+.langs button {
+  display: flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 .9rem;
+  font: 600 .85rem var(--text); color: var(--white);
+  background: none; border: 0; border-radius: 2rem; cursor: pointer;
+}
+.langs button[aria-pressed="true"] { background: #F5F5FA1f; color: var(--gold); }
+.langs img { width: 20px; height: 14px; }
+.noscript { position: fixed; bottom: 1rem; width: 100%; text-align: center; }
+
+/* 7. Le compte à rebours */
+#countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; width: min(100%, 36rem); }
+#countdown div {
+  padding: 1.25rem .25rem; border-radius: 1rem; border: 1px solid #E8C77B55;
+  background: linear-gradient(180deg, #7137C833, #2563EB1a);
+}
+#countdown strong {
+  display: block; font: 600 clamp(2rem, 8vw, 4rem)/1 var(--title);
+  font-variant-numeric: lining-nums tabular-nums; color: var(--gold);
+}
+#countdown span { display: block; margin-top: .5rem; font-size: clamp(.65rem, 2.5vw, .85rem); }
+
+/* 8. La révélation */
+.year { width: min(100%, 44rem); height: clamp(8rem, 30vh, 16rem); }
+.fireworks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* 9. Message, messages personnels et citations */
+.chapter { position: relative; max-width: 62rem; margin: 0 auto; padding: 5rem 1.5rem; text-align: center; }
+.chapter h2 { margin: 0 auto 2rem; }
+#story-text p { max-width: 38rem; margin: 0 auto 1.5rem; font-size: 1.1rem; }
+#message { min-height: 7rem; max-width: 34rem; margin: 0 auto 1.5rem; font: 500 1.7rem/1.35 var(--title); color: var(--gold); }
+#message.show { animation: appear 1s ease; }
+#quotes { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+#quotes figure { flex: 1 1 16rem; max-width: 19rem; padding: 1.75rem 1.25rem; border: 1px solid #F5F5FA26; border-radius: 1rem; background: #7137C81a; }
+#quotes blockquote { font: 500 1.35rem/1.35 var(--title); }
+#quotes figcaption { margin-top: 1rem; color: var(--gold); font-size: .8rem; }
+
+/* 10. Créateur, partage et pied de page */
+.creator p { max-width: 36rem; margin: 0 auto 1rem; }
+h3 { font: 600 2rem var(--title); }
+.alias, .signature { color: var(--gold); letter-spacing: .15em; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+#share-status { margin-top: 1rem; min-height: 1.6rem; }
+footer { display: flex; flex-direction: column; align-items: center; gap: .75rem; border-top: 1px solid #F5F5FA26; }
+footer a { color: var(--gold); }
+footer .langs { position: static; }

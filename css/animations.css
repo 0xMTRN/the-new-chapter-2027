@@ -1,0 +1,37 @@
+/* 1. L'entrée en scène : chaque élément apparaît à son tour */
+@keyframes appear {
+  from { opacity: 0; filter: blur(10px); transform: translateY(14px); }
+}
+#intro > * { animation: appear 1.4s cubic-bezier(.2, .7, .2, 1) backwards; }
+#intro .brand  { animation-delay: .2s; }
+#intro h1      { animation-delay: .5s; animation-duration: 1.8s; }
+#intro .cta    { animation-delay: 1.5s; }
+#intro .slogan { animation-delay: 1.9s; }
+
+/* 2. L'aube : l'horizon se lève lentement */
+@keyframes sunrise {
+  from { opacity: 0; transform: translateY(12vh); }
+}
+#intro::after { animation: sunrise 3s ease-out backwards; }
+
+/* 3. Un reflet traverse le bouton une seule fois */
+.cta { position: relative; overflow: hidden; }
+.cta::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, #ffffff55, transparent);
+  transform: skewX(-20deg);
+  animation: shine 1.2s ease 3s;
+}
+@keyframes shine { to { left: 130%; } }
+
+/* 4. La transition vers l'expérience */
+#intro.leaving {
+  opacity: 0; transform: scale(1.12);
+  transition: opacity 1s, transform 1.1s ease-in;
+}
+#experience { animation: appear 1.2s ease backwards; }
+
+/* 5. Respect des visiteurs sensibles au mouvement */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

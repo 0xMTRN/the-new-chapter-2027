@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>THE NEW CHAPTER 2027</title>
+  <meta name="description" data-i18n-content="meta.description" content="Une expérience pour accueillir 2027.">
+  <meta name="theme-color" content="#080812">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <nav class="langs" data-i18n-label="lang.label" aria-label="Choisir la langue">
+    <button type="button" data-lang="fr" lang="fr" aria-pressed="true"><img src="assets/images/fr.svg" alt="">FR</button>
+    <button type="button" data-lang="en" lang="en" aria-pressed="false"><img src="assets/images/gb.svg" alt="">EN</button>
+  </nav>
+
+  <main>
+    <section id="intro" class="screen">
+      <p class="brand">THE NEW CHAPTER 2027</p>
+      <h1 data-i18n="intro.title">Quelque chose de magnifique est sur le point de commencer…</h1>
+      <button type="button" id="enter" class="cta" data-i18n="intro.enter">Entrer dans l’expérience</button>
+      <p class="slogan" lang="en">A new year. A new story.</p>
+    </section>
+
+    <section id="experience" class="screen" hidden>
+      <h2 id="count-title" tabindex="-1" data-i18n="count.title">Le prochain chapitre commence dans</h2>
+      <div id="countdown">
+        <div><strong id="days">00</strong><span data-i18n="count.days">Jours</span></div>
+        <div><strong id="hours">00</strong><span data-i18n="count.hours">Heures</span></div>
+        <div><strong id="minutes">00</strong><span data-i18n="count.minutes">Minutes</span></div>
+        <div><strong id="seconds">00</strong><span data-i18n="count.seconds">Secondes</span></div>
+      </div>
+    </section>
+
+    <div id="story" hidden>
+      <section class="chapter">
+        <h2 data-i18n="story.title">Avant de tourner la page</h2>
+        <div id="story-text"></div>
+      </section>
+      <section class="chapter">
+        <h2 data-i18n="msg.title">Quelques mots pour toi</h2>
+        <p id="message" aria-live="polite"></p>
+        <button type="button" id="reveal-message" class="cta" data-i18n="msg.button">Un message pour toi</button>
+      </section>
+      <section class="chapter">
+        <h2 data-i18n="quotes.title">Pensées à emporter</h2>
+        <div id="quotes"></div>
+      </section>
+      <section class="chapter creator">
+        <h2 data-i18n="creator.title">Derrière la création</h2>
+        <!-- Photo (facultative) : <img src="assets/images/mathurin.jpg" alt="Mathurin Nyabizonga" width="160" height="160"> -->
+        <h3>Mathurin Nyabizonga</h3>
+        <p class="alias">0xMTRN</p>
+        <p data-i18n="creator.role">Développeur et passionné de cybersécurité.</p>
+        <p data-i18n="creator.vision">THE NEW CHAPTER 2027 est une expérience numérique imaginée pour célébrer les nouveaux départs, partager des messages positifs et rappeler que chaque nouvelle année représente une nouvelle possibilité d’écrire son histoire.</p>
+        <p data-i18n="creator.story">Cette création est née d’une envie simple : utiliser la technologie pour transmettre des émotions et rapprocher les personnes.</p>
+        <p class="signature" data-i18n="signature">Imaginé et développé par 0xMTRN.</p>
+      </section>
+      <section class="chapter" id="share">
+        <h2 data-i18n="share.title">Faites circuler le nouveau chapitre</h2>
+        <div class="actions">
+          <button type="button" class="cta" id="share-whatsapp">WhatsApp</button>
+          <button type="button" class="cta" id="share-facebook">Facebook</button>
+          <button type="button" class="cta" id="share-copy" data-i18n="share.copy">Copier le lien</button>
+          <button type="button" class="cta" id="share-native" data-i18n="share.native" hidden>Plus d’options</button>
+        </div>
+        <p id="share-status" role="status"></p>
+      </section>
+      <footer class="chapter">
+        <p class="brand">THE NEW CHAPTER 2027</p>
+        <p lang="en">A new year. A new story.</p>
+        <p data-i18n="signature">Imaginé et développé par 0xMTRN.</p>
+        <a href="#share" data-i18n="footer.share">Partager</a>
+        <div class="langs" data-i18n-label="lang.label" role="group" aria-label="Choisir la langue">
+          <button type="button" data-lang="fr" lang="fr"><img src="assets/images/fr.svg" alt="">FR</button>
+          <button type="button" data-lang="en" lang="en"><img src="assets/images/gb.svg" alt="">EN</button>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <noscript><p class="noscript">Activez JavaScript pour vivre l’expérience.</p></noscript>
+</body>
+</html>

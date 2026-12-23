@@ -1,0 +1,14 @@
+/* Téléphones en mode portrait */
+@media (max-width: 480px) {
+  .screen { gap: 1.5rem; padding-left: 1.25rem; padding-right: 1.25rem; }
+  .brand { letter-spacing: .2em; }
+  .cta { width: 100%; max-width: 20rem; padding-left: 1rem; padding-right: 1rem; }
+}
+
+/* Écrans peu hauts, comme un téléphone à l'horizontale */
+@media (max-height: 500px) {
+  .screen { gap: .75rem; padding-top: 5rem; padding-bottom: 2rem; }
+  h1 { font-size: 2.1rem; max-width: 22ch; }
+  .cta { padding-top: .8rem; padding-bottom: .8rem; }
+  #intro::after { display: none; } /* l'horizon gênerait le texte */
+}
