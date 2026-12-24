@@ -79,8 +79,7 @@ export function initAudio() {
     $('sound-open').setAttribute('aria-expanded', String(!panel.hidden));
   });
 
-  $('music-toggle').addEventListener('click', async () => {
-    if (!music.paused) return music.pause();
+  async function startMusic() {
     try {
       const ready = unlock();
       if (!musicGain) {
@@ -92,12 +91,17 @@ export function initAudio() {
       applyVolumes();
       await Promise.all([ready, playing]);
     } catch { label('sound-status', 'sound.error'); }
+  }
+  let chosen = false; // le visiteur a-t-il déjà fait son propre réglage ?
+  $('music-toggle').addEventListener('click', () => {
+    chosen = true;
+    if (music.paused) startMusic(); else music.pause();
   });
   music.addEventListener('play', () => label('music-toggle', 'music.pause'));
   music.addEventListener('pause', () => label('music-toggle', 'music.play'));
 
-  $('effects-toggle').addEventListener('click', async () => {
-    effectsOn = !effectsOn;
+  async function setEffects(on) {
+    effectsOn = on;
     $('effects-toggle').setAttribute('aria-pressed', String(effectsOn));
     label('effects-toggle', effectsOn ? 'effects.off' : 'effects.on');
     if (!effectsOn) return effects?.disconnect();
@@ -106,14 +110,26 @@ export function initAudio() {
       effects.connect(master);
       applyVolumes();
       await loadEffects();
-      playEffect('boom'); // confirme que le son fonctionne
     } catch { label('sound-status', 'sound.error'); }
+  }
+  $('effects-toggle').addEventListener('click', () => { chosen = true; setEffects(!effectsOn); });
+
+  // Le clic sur « Entrer » autorise le navigateur à lancer le son
+  const enter = $('enter');
+  const hint = document.createElement('p');
+  hint.dataset.i18n = 'sound.hint';
+  enter.after(hint);
+  enter.addEventListener('click', () => {
+    if (chosen) return;
+    startMusic();
+    setEffects(true);
   });
 
   // Silence quand l'onglet est masqué
+  let resume = false;
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { music.pause(); context?.suspend(); }
-    else context?.resume();
+    if (document.hidden) { resume = !music.paused; music.pause(); context?.suspend(); }
+    else { context?.resume(); if (resume) startMusic(); }
   });
   refresh();
 }
