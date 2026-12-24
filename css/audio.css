@@ -1,0 +1,12 @@
+.sound { position: fixed; z-index: 3; left: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
+.sound button {
+  min-height: 44px; padding: 0 1.2rem; border-radius: 2rem; cursor: pointer;
+  font: 600 .85rem var(--text); color: var(--white); background: #080812e6; border: 1px solid #E8C77B88;
+}
+#sound-panel {
+  display: flex; flex-direction: column; gap: .6rem; width: 15rem; margin-bottom: .6rem;
+  max-height: 70vh; overflow: auto; padding: 1rem; border-radius: 1rem; background: #080812f2; border: 1px solid #F5F5FA30;
+}
+.sound label { display: flex; flex-direction: column; font-size: .8rem; }
+.sound input { accent-color: var(--gold); min-height: 28px; }
+#sound-status { font-size: .8rem; }

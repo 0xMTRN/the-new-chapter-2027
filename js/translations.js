@@ -27,7 +27,16 @@ export const translations = {
     'share.copied': 'Lien copié.',
     'share.error': 'Le partage n’a pas fonctionné. Copiez l’adresse depuis le navigateur.',
     'share.message': 'J’ai découvert une expérience magnifique pour célébrer 2027. Découvre THE NEW CHAPTER 2027 et commence cette nouvelle année avec un message inspirant.',
-    'footer.share': 'Partager'
+    'footer.share': 'Partager',
+    'music.play': '▶ Musique',
+    'music.pause': '❚❚ Pause',
+    'sound.open': '🔊 Son',
+    'sound.master': 'Volume général',
+    'sound.music': 'Volume de la musique',
+    'sound.effects': 'Volume des effets',
+    'effects.on': 'Activer les feux sonores',
+    'effects.off': 'Couper les feux sonores',
+    'sound.error': 'Son indisponible'
   },
   en: {
     'meta.description': 'An experience to welcome 2027.',
@@ -56,6 +65,15 @@ export const translations = {
     'share.copied': 'Link copied.',
     'share.error': 'Sharing did not work. Copy the address from your browser.',
     'share.message': 'I discovered a beautiful experience to celebrate 2027. Discover THE NEW CHAPTER 2027 and start the new year with an inspiring message.',
-    'footer.share': 'Share'
+    'footer.share': 'Share',
+    'music.play': '▶ Music',
+    'music.pause': '❚❚ Pause',
+    'sound.open': '🔊 Sound',
+    'sound.master': 'Master volume',
+    'sound.music': 'Music volume',
+    'sound.effects': 'Effects volume',
+    'effects.on': 'Turn fireworks sound on',
+    'effects.off': 'Turn fireworks sound off',
+    'sound.error': 'Sound unavailable'
   }
 };

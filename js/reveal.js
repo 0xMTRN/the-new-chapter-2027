@@ -1,4 +1,6 @@
 // Révélation : des particules dorées forment « 2027 », puis les feux d'artifice.
+import { playEffect } from './audio.js';
+
 const COLORS = ['#E8C77B', '#F5F5FA', '#A77BF0', '#6C9BFF'];
 
 function makeCanvas(className, parent, before = null) {
@@ -39,7 +41,7 @@ function start(section, title) {
     delay: Math.random() * 900
   }));
   const sky = calm ? null : makeCanvas('fireworks', document.body);
-  let sparks = [], nextBurst = 0, begin, last;
+  let sparks = [], rockets = [], count = 0, nextBurst = 0, begin, last;
 
   function drawNumber(elapsed) {
     const { ctx, width, height } = number;
@@ -52,10 +54,18 @@ function start(section, title) {
     }
   }
 
-  function burst() {
-    const x = sky.width * (.15 + Math.random() * .7), y = sky.height * (.15 + Math.random() * .35);
+  // Une fusée monte, puis explose : image et son partent ensemble
+  function launch() {
+    const x = sky.width * (.15 + Math.random() * .7);
+    rockets.push({ x, y: sky.height * (.15 + Math.random() * .35), age: 0 });
+    playEffect('launch');
+  }
+
+  function burst(x, y) {
+    playEffect('boom');
+    playEffect('crackle', .35);
     const color = COLORS[Math.floor(Math.random() * COLORS.length)];
-    const power = Math.min(sky.width, sky.height) * .8; // la taille suit l'écran
+    const power = Math.min(sky.width, sky.height) * .6; // la taille suit l'écran
     for (let i = 0; i < 110; i++) {
       const angle = Math.random() * 6.29, speed = power * (.35 + Math.random() * .65);
       sparks.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 1, color });
@@ -69,13 +79,24 @@ function start(section, title) {
     drawNumber(elapsed);
     // Feux d'artifice pendant 30 secondes, pour épargner la batterie
     if (elapsed > 1800 && elapsed < 30000 && time > nextBurst) {
-      burst(); nextBurst = time + 600;
+      launch();
+      nextBurst = time + (++count < 6 ? 350 : 1100); // salve d'ouverture
     }
     const { ctx, width, height } = sky;
     ctx.clearRect(0, 0, width, height);
     ctx.globalCompositeOperation = 'lighter'; // les couleurs s'additionnent : effet de lumière
     ctx.lineCap = 'round';
     ctx.lineWidth = 4;
+    for (const r of rockets) {
+      r.age += dt;
+      const p = Math.min(1, r.age / .9);
+      const y = height + (r.y - height) * (1 - (1 - p) ** 2);
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = '#E8C77B';
+      ctx.beginPath(); ctx.moveTo(r.x, y + 26 * (1 - p) + 4); ctx.lineTo(r.x, y); ctx.stroke();
+      if (p === 1) burst(r.x, r.y);
+    }
+    rockets = rockets.filter(r => r.age < .9);
     for (const s of sparks) {
       const drag = 1 - 1.2 * dt; // l'air freine les étincelles
       s.vx *= drag; s.vy = s.vy * drag + 60 * dt;
